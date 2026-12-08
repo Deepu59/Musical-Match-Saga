@@ -424,6 +424,7 @@ describe('levelOutcomes', () => {
       document.body.innerHTML = `
         <div id="sr-announcer"></div>
         <div id="nextLevelModal" class="modal hidden">
+          <h2 id="nextLevelTitle">Level Complete!</h2>
           <p id="levelNewBest" class="new-best hidden">New best score!</p>
         </div>
         <div id="gameOverModal" class="modal hidden">
@@ -531,6 +532,7 @@ describe('levelOutcomes', () => {
 
       handleLevelWin();
 
+      expect(document.getElementById('nextLevelTitle').textContent).toBe('Level 1 complete!');
       expect(getHighScore()).toBe(800);
       expect(isHidden('levelNewBest')).toBe(false);
       expect(announced()).toBe('Level 1 complete! New best score: 800! Ready for the next challenge.');
