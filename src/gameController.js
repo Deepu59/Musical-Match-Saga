@@ -46,6 +46,13 @@ export function showMenu() {
     dom.restartLevelModal
   );
   
+  // Close any dialog left open so a hidden level cannot start behind the menu.
+  hideElement(dom.nextLevelModal);
+  hideElement(dom.gameOverModal);
+  hideElement(dom.congratsModal);
+  hideElement(dom.confirmHomeModal);
+  hideElement(dom.otherTabModal);
+
   // Show high score and highest level on menu
   const highScore = getHighScore();
   const highestLevel = getHighestLevel();

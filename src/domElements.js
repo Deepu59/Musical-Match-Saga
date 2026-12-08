@@ -56,6 +56,9 @@ export const congratsFinalScore = document.getElementById('congratsFinalScore');
 export const congratsPlayAgainBtn = document.getElementById('congratsPlayAgainBtn');
 export const congratsHomeBtn = document.getElementById('congratsHomeBtn');
 
+// Confirm home modal
+export const confirmHomeModal = document.getElementById('confirmHomeModal');
+
 
 // Changed-in-another-tab modal
 export const otherTabModal = document.getElementById('otherTabModal');
