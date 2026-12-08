@@ -104,6 +104,7 @@ import {
   handleSavedGameChangedElsewhere,
   useThisTab,
   leaveForOtherTab,
+  showMenu,
 } from '../src/gameController.js';
 
 function validBoard(symbol = SYMBOLS[0]) {
@@ -146,6 +147,7 @@ describe('gameController flow', () => {
     dom.gameOverModal = el(true);
     dom.congratsModal = el(true);
     dom.congratsFinalScore = el();
+    dom.confirmHomeModal = el(true);
     dom.otherTabModal = el(true);
     dom.otherTabUseThisBtn = el();
     dom.otherTabGoHomeBtn = el();
@@ -534,6 +536,39 @@ describe('gameController flow', () => {
       leaveForOtherTab();
       expect(storageMock.saveGameProgress).not.toHaveBeenCalled();
       expect(dom.otherTabModal.classList.contains('hidden')).toBe(true);
+    });
+  });
+
+  describe('returning to the home screen', () => {
+    test.each([
+      ['next level', 'nextLevelModal'],
+      ['game over', 'gameOverModal'],
+      ['congratulations', 'congratsModal'],
+      ['return to home', 'confirmHomeModal'],
+      ['changed in another tab', 'otherTabModal'],
+    ])('showMenu hides the %s dialog that is open', (_name, dialog) => {
+      dom[dialog].classList.remove('hidden');
+      showMenu();
+      expect(dom[dialog].classList.contains('hidden')).toBe(true);
+    });
+
+    test('leaveForOtherTab with Level Complete open leaves no dialog open', () => {
+      dom.gameBoardContainer.classList.remove('hidden');
+      dom.nextLevelModal.classList.remove('hidden');
+      handleSavedGameChangedElsewhere();
+      expect(dom.otherTabModal.classList.contains('hidden')).toBe(false);
+
+      leaveForOtherTab();
+
+      [
+        dom.nextLevelModal,
+        dom.gameOverModal,
+        dom.congratsModal,
+        dom.confirmHomeModal,
+        dom.otherTabModal,
+      ].forEach(dialog => {
+        expect(dialog.classList.contains('hidden')).toBe(true);
+      });
     });
   });
 });
