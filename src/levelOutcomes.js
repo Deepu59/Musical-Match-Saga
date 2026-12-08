@@ -30,8 +30,7 @@ function toggleNewBest(id, isNewBest) {
     if (line) line.classList.toggle('hidden', !isNewBest);
 }
 
-// Adds points for moves and seconds left to the score and total score, and
-// returns a short text describing the bonus for the result modal.
+// Adds points for moves and seconds left to the score and total score, and updates the display.
 function applyWinBonus() {
     const movesLeft = Math.max(0, Number(gameState.movesLeft) || 0);
     // No time bonus when the timer is off
@@ -47,18 +46,6 @@ function applyWinBonus() {
     const totalEl = document.getElementById('totalScoreDisplay');
     if (scoreEl) updateScoreDisplay(scoreEl, gameState.score);
     if (totalEl) updateTotalScoreDisplay(totalEl, gameState.totalScore);
-
-    return {
-        total,
-        spoken: total > 0 ? ' ' : '',
-        text: `Moves left: ${movesLeft} × ${MOVE_BONUS} = +${formatScore(moveBonus)}.` +
-            (timerOff ? '' : ` Time left: ${timeLeft}s × ${TIME_BONUS} = +${formatScore(timeBonus)}.`)
-    };
-}
-
-function showBonus(id, text) {
-    const el = document.getElementById(id);
-    if (el) el.textContent = text;
 }
 
 export function handleLevelWin() {
@@ -66,8 +53,7 @@ export function handleLevelWin() {
     gameState.timerActive = false;
     stopTimer(gameState);
     const isFinalLevel = gameState.level >= LEVELS.length;
-    const bonus = applyWinBonus();
-
+    applyWinBonus();
     // gameState.totalScore is already kept live in sync with each
     // match's score gain (see boardController.js's
     // updateScoreAndObjectives), so it already includes gameState.score.
@@ -90,12 +76,11 @@ export function handleLevelWin() {
         if (congratsFinalScore) {
             congratsFinalScore.textContent = `Total Score: ${formatScore(finalScore)}`;
         }
-        showBonus('congratsBonus', bonus.text);
         toggleNewBest('congratsNewBest', isNewBest);
         if (congratsModal) congratsModal.classList.remove('hidden');
         announce(isNewBest
-            ? `Congratulations! You completed all levels.${bonus.spoken}${bonus.spoken && bonus.text} New best score: ${formatScore(finalScore)}!`
-            : `Congratulations! You completed all levels with a total score of ${formatScore(finalScore)}.${bonus.spoken}${bonus.spoken && bonus.text}`);
+            ? `Congratulations! You completed all levels. New best score: ${formatScore(finalScore)}!`
+            : `Congratulations! You completed all levels with a total score of ${formatScore(finalScore)}.`);
         return;
     }
 
@@ -111,11 +96,15 @@ export function handleLevelWin() {
         nextLevelTitle.textContent = `Level ${gameState.level} complete!`;
     }
     const confirmNextLevelBtn = document.getElementById('confirmNextLevelBtn');
-    showBonus('levelBonus', bonus.text);
+    const levelScore = document.getElementById('levelScore');
+    if (levelScore) {
+        levelScore.textContent = `Score: ${formatScore(gameState.score)}`;
+        levelScore.classList.remove('hidden');
+    }
     toggleNewBest('levelNewBest', beatBest);
     if (nextLevelModal) nextLevelModal.classList.remove('hidden');
     if (confirmNextLevelBtn) confirmNextLevelBtn.classList.remove('hidden');
-    announce(`Level ${gameState.level} complete!${bonus.spoken}${bonus.spoken && bonus.text}` +
+    announce(`Level ${gameState.level} complete! Score: ${formatScore(gameState.score)}.` +
         `${beatBest ? ` New best score: ${formatScore(gameState.totalScore)}!` : ''} Ready for the next challenge.`);
 }
 

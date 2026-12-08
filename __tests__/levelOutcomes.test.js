@@ -142,7 +142,7 @@ describe('levelOutcomes', () => {
   });
 
   test('handleLevelWin adds a bonus once for moves and time left', () => {
-    document.body.innerHTML = '<div id="nextLevelModal" class="hidden"></div><p id="levelBonus"></p>';
+    document.body.innerHTML = '<div id="nextLevelModal" class="hidden"></div><p id="levelScore" class="hidden"></p>';
     gameState.movesLeft = 4;
     gameState.timer = 23;
     gameState.score = 100;
@@ -153,12 +153,15 @@ describe('levelOutcomes', () => {
     // 4 x 20 + 23 x 2 = 126
     expect(gameState.score).toBe(226);
     expect(gameState.totalScore).toBe(426);
-    expect(document.getElementById('levelBonus').textContent).toContain('Moves left: 4 × 20 = +80');
-    expect(document.getElementById('levelBonus').textContent).toContain('Time left: 23s × 2 = +46');
+    const levelScore = document.getElementById('levelScore');
+    expect(levelScore.textContent).toBe('Score: 226');
+    expect(levelScore.classList.contains('hidden')).toBe(false);
+    expect(document.body.textContent).not.toContain('Moves left');
+    expect(document.body.textContent).not.toContain('Time left');
   });
 
   test('handleLevelWin gives no time bonus when the timer is off', () => {
-    document.body.innerHTML = '<div id="nextLevelModal" class="hidden"></div><p id="levelBonus"></p>';
+    document.body.innerHTML = '<div id="nextLevelModal" class="hidden"></div><p id="levelScore" class="hidden"></p>';
     gameState.timerMode = 'off';
     gameState.movesLeft = 4;
     gameState.timer = 23; // should be ignored
@@ -170,8 +173,11 @@ describe('levelOutcomes', () => {
 
     expect(gameState.score).toBe(180);
     expect(gameState.totalScore).toBe(380);
-    expect(document.getElementById('levelBonus').textContent).toContain('Moves left: 4 × 20 = +80');
-    expect(document.getElementById('levelBonus').textContent).not.toContain('Time left');
+    const levelScore = document.getElementById('levelScore');
+    expect(levelScore.textContent).toBe('Score: 180');
+    expect(levelScore.classList.contains('hidden')).toBe(false);
+    expect(document.body.textContent).not.toContain('Moves left');
+    expect(document.body.textContent).not.toContain('Time left');
   });
 
   test('handleLevelWin shows congratulations modal on the final level', () => {
@@ -535,7 +541,7 @@ describe('levelOutcomes', () => {
       expect(document.getElementById('nextLevelTitle').textContent).toBe('Level 1 complete!');
       expect(getHighScore()).toBe(800);
       expect(isHidden('levelNewBest')).toBe(false);
-      expect(announced()).toBe('Level 1 complete! New best score: 800! Ready for the next challenge.');
+      expect(announced()).toBe('Level 1 complete! Score: 0. New best score: 800! Ready for the next challenge.');
     });
 
     test('winning a level hides the new best line when the score does not beat the best', () => {
@@ -547,7 +553,7 @@ describe('levelOutcomes', () => {
 
       expect(getHighScore()).toBe(2000);
       expect(isHidden('levelNewBest')).toBe(true);
-      expect(announced()).toBe('Level 1 complete! Ready for the next challenge.');
+      expect(announced()).toBe('Level 1 complete! Score: 0. Ready for the next challenge.');
     });
 
     test('the Level Complete line is hidden again when an earlier win had shown it', () => {
