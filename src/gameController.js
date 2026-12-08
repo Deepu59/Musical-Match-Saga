@@ -458,14 +458,13 @@ function restoreBoardState(boardState) {
       const cell = document.createElement('div');
       cell.classList.add('cell');
       cell.textContent = symbol;
-      updateCellClass(cell);
       cell.dataset.row = i;
       cell.dataset.col = j;
       cell.draggable = true;
       cell.tabIndex = 0;
       cell.setAttribute('role', 'button');
-      cell.setAttribute('aria-label', `Game tile: ${symbol}, row ${i + 1}, column ${j + 1}`);
       dom.gameBoard.appendChild(cell);
+      updateCellClass(cell);
     });
   });
   
