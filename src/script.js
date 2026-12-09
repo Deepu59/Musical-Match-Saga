@@ -48,7 +48,7 @@ function bindEvents() {
         const confirmHomeText = document.getElementById('confirmHomeText');
         if (confirmHomeText) {
           confirmHomeText.textContent = saveWorks
-            ? 'Your progress is saved, so you can carry on later.'
+            ? "We'll save your progress so you can carry on later."
             : "Your browser is blocking storage, so your progress won't be saved.";
         }
         const confirmHomeButton = document.getElementById('confirmHomeBtn');

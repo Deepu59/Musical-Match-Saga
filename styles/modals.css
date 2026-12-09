@@ -287,6 +287,18 @@
   }
 }
 
+/* Fit both Return Home actions on one row at common phone widths. */
+@media (min-width: 390px) and (max-width: 480px) {
+  #confirmHomeModal .modal-actions {
+    flex-direction: row;
+  }
+
+  #confirmHomeModal .modal-actions button {
+    width: auto;
+    padding-inline: 8px;
+  }
+}
+
 /* "New best score!" line of the Game Over and Congratulations modals.
    The global reduced-motion rule in base.css turns the pop off. */
 .new-best {
