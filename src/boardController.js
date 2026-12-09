@@ -38,7 +38,10 @@ export async function trySwap(sourceCell, targetCell) {
 
   try {
     // Clear any tap selection, including a stale copy no longer in gameState
-    gameBoard.querySelectorAll('.selected').forEach(el => el.classList.remove('selected'));
+    gameBoard.querySelectorAll('.selected').forEach(el => {
+      el.classList.remove('selected');
+      el.removeAttribute('aria-pressed');
+    });
     setSelectedCell(null);
 
     const matchResult = await swapAndCheckMatch(sourceCell, targetCell);
