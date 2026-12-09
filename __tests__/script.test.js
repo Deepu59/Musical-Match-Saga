@@ -214,18 +214,18 @@ describe('script.js entry point', () => {
     canSave.mockReturnValue(false);
     byId('game-board-container').classList.remove('hidden');
     byId('homeBtn').click();
-    expect(byId('confirmHomeText').textContent).not.toContain('saved, so');
+    expect(byId('confirmHomeText').textContent).toBe("Your browser is blocking storage, so your progress won't be saved.");
     expect(byId('confirmHomeBtn').textContent).toBe('Go home');
 
     byId('cancelHomeBtn').click();
     byId('game-board-container').classList.add('hidden');
   });
 
-  test('Home dialog promises progress is saved when storage works', () => {
+  test('Home dialog says progress will be saved when going home', () => {
     canSave.mockReturnValue(true);
     byId('game-board-container').classList.remove('hidden');
     byId('homeBtn').click();
-    expect(byId('confirmHomeText').textContent).toContain('saved, so');
+    expect(byId('confirmHomeText').textContent).toBe("We'll save your progress so you can carry on later.");
     expect(byId('confirmHomeBtn').textContent).toBe('Save and go home');
 
     byId('cancelHomeBtn').click();
@@ -237,13 +237,13 @@ describe('script.js entry point', () => {
 
     canSave.mockReturnValue(false);
     byId('homeBtn').click();
-    expect(byId('confirmHomeText').textContent).not.toContain('saved, so');
+    expect(byId('confirmHomeText').textContent).toBe("Your browser is blocking storage, so your progress won't be saved.");
     expect(byId('confirmHomeBtn').textContent).toBe('Go home');
     byId('cancelHomeBtn').click();
 
     canSave.mockReturnValue(true);
     byId('homeBtn').click();
-    expect(byId('confirmHomeText').textContent).toContain('saved, so');
+    expect(byId('confirmHomeText').textContent).toBe("We'll save your progress so you can carry on later.");
     expect(byId('confirmHomeBtn').textContent).toBe('Save and go home');
 
     byId('cancelHomeBtn').click();
