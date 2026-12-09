@@ -19,7 +19,7 @@ import {
   useThisTab,
   leaveForOtherTab
 } from './gameController.js';
-import { STORAGE_KEY, getTimerMode } from './storage.js';
+import { STORAGE_KEY, getTimerMode, canSave } from './storage.js';
 
 
 /* -----------------------------------
@@ -44,6 +44,17 @@ function bindEvents() {
       if (!dom.gameBoardContainer.classList.contains('hidden')) {
         const modal = document.getElementById('confirmHomeModal');
         modal.classList.remove('hidden');
+        const saveWorks = canSave();
+        const confirmHomeText = document.getElementById('confirmHomeText');
+        if (confirmHomeText) {
+          confirmHomeText.textContent = saveWorks
+            ? 'Your progress is saved, so you can carry on later.'
+            : "Your browser is blocking storage, so your progress won't be saved.";
+        }
+        const confirmHomeButton = document.getElementById('confirmHomeBtn');
+        if (confirmHomeButton) {
+          confirmHomeButton.textContent = saveWorks ? 'Save and go home' : 'Go home';
+        }
         // Pause the countdown while the modal is open
         const wasRunning = pauseTimerForModal(gameState);
         // Focus the close button for accessibility

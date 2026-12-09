@@ -57,9 +57,10 @@ export function handleLevelWin() {
     // gameState.totalScore is already kept live in sync with each
     // match's score gain (see boardController.js's
     // updateScoreAndObjectives), so it already includes gameState.score.
-    // Save the best score after every level won, not only the last.
+    // Save the best score after every level won, not only the last. It is
+    // saved silently: only the final results announce a new best.
     rememberBestScore();
-    const beatBest = saveHighScore(gameState.totalScore);
+    saveHighScore(gameState.totalScore);
 
     if (isFinalLevel) {
         const finalScore = gameState.totalScore;
@@ -101,11 +102,9 @@ export function handleLevelWin() {
         levelScore.textContent = `Score: ${formatScore(gameState.score)}`;
         levelScore.classList.remove('hidden');
     }
-    toggleNewBest('levelNewBest', beatBest);
     if (nextLevelModal) nextLevelModal.classList.remove('hidden');
     if (confirmNextLevelBtn) confirmNextLevelBtn.classList.remove('hidden');
-    announce(`Level ${gameState.level} complete! Score: ${formatScore(gameState.score)}.` +
-        `${beatBest ? ` New best score: ${formatScore(gameState.totalScore)}!` : ''} Ready for the next challenge.`);
+    announce(`Level ${gameState.level} complete! Score: ${formatScore(gameState.score)}. Ready for the next challenge.`);
 }
 
 export function handleLevelLose(restartContainer, restartBtn, nextLevelBtn) {
