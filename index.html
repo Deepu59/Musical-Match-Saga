@@ -128,7 +128,6 @@
                 <button id="closeNextLevelModal" class="close" aria-label="Close">&times;</button>
                 <h2 id="nextLevelTitle">Level Complete!</h2>
                 <p>Congratulations! Ready for the next challenge?</p>
-                <p id="levelNewBest" class="new-best hidden">New best score!</p>
                 <p id="levelScore" class="level-score hidden result-score">Score: </p>
                 <div class="modal-actions">
                     <button id="confirmNextLevelBtn">Next Level</button>
@@ -142,6 +141,7 @@
             <div class="modal-content" style="text-align:center;">
                 <h2 id="gameOver">Game Over</h2>
                 <p>You've run out of lives!</p>
+                <p id="gameOverLevel">You reached level 1 of 20</p>
                 <p id="gameOverFinalScore" class="result-score">Total Score: 0</p>
                 <p id="gameOverNewBest" class="new-best hidden">New best score!</p>
                 <div class="modal-actions">
@@ -190,7 +190,7 @@
             <div class="modal-content" style="text-align:center;">
                 <button id="closeConfirmHomeModal" class="close" aria-label="Close">&times;</button>
                 <h2 id="confirmHomeTitle">Go to the home screen?</h2>
-                <p>Your progress is saved, so you can carry on later.</p>
+                <p id="confirmHomeText">Your progress is saved, so you can carry on later.</p>
                 <div class="modal-actions">
                     <button id="confirmHomeBtn">Save and go home</button>
                     <button id="cancelHomeBtn">Keep playing</button>

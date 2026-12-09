@@ -57,9 +57,10 @@ export function handleLevelWin() {
     // gameState.totalScore is already kept live in sync with each
     // match's score gain (see boardController.js's
     // updateScoreAndObjectives), so it already includes gameState.score.
-    // Save the best score after every level won, not only the last.
+    // Save the best score after every level won, not only the last. It is
+    // saved silently: only the final results announce a new best.
     rememberBestScore();
-    const beatBest = saveHighScore(gameState.totalScore);
+    saveHighScore(gameState.totalScore);
 
     if (isFinalLevel) {
         const finalScore = gameState.totalScore;
@@ -101,11 +102,9 @@ export function handleLevelWin() {
         levelScore.textContent = `Score: ${formatScore(gameState.score)}`;
         levelScore.classList.remove('hidden');
     }
-    toggleNewBest('levelNewBest', beatBest);
     if (nextLevelModal) nextLevelModal.classList.remove('hidden');
     if (confirmNextLevelBtn) confirmNextLevelBtn.classList.remove('hidden');
-    announce(`Level ${gameState.level} complete! Score: ${formatScore(gameState.score)}.` +
-        `${beatBest ? ` New best score: ${formatScore(gameState.totalScore)}!` : ''} Ready for the next challenge.`);
+    announce(`Level ${gameState.level} complete! Score: ${formatScore(gameState.score)}. Ready for the next challenge.`);
 }
 
 export function handleLevelLose(restartContainer, restartBtn, nextLevelBtn) {
@@ -124,6 +123,7 @@ export function handleLevelLose(restartContainer, restartBtn, nextLevelBtn) {
 
     // If out of lives, show game over modal instead of restart modal
     if (gameState.lives <= 0) {
+        const level = gameState.level;
         // gameState.totalScore already includes gameState.score — see the
         // matching comment in handleLevelWin above.
         const finalScore = gameState.totalScore;
@@ -142,13 +142,17 @@ export function handleLevelLose(restartContainer, restartBtn, nextLevelBtn) {
         if (gameOverFinalScore) {
             gameOverFinalScore.textContent = `Total Score: ${formatScore(finalScore)}`;
         }
+        const gameOverLevel = document.getElementById('gameOverLevel');
+        if (gameOverLevel) {
+            gameOverLevel.textContent = `You reached level ${level} of ${LEVELS.length}`;
+        }
         toggleNewBest('gameOverNewBest', isNewBest);
         if (gameOverModal) {
             gameOverModal.classList.remove('hidden');
         }
         announce(isNewBest
-            ? `Game over. New best score: ${formatScore(finalScore)}!`
-            : `Game over. You've run out of lives. Total score: ${formatScore(finalScore)}.`);
+            ? `Game over on level ${level}. New best score: ${formatScore(finalScore)}!`
+            : `Game over on level ${level}. You've run out of lives. Total score: ${formatScore(finalScore)}.`);
         return;
     }
 
