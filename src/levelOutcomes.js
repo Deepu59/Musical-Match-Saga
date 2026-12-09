@@ -123,6 +123,7 @@ export function handleLevelLose(restartContainer, restartBtn, nextLevelBtn) {
 
     // If out of lives, show game over modal instead of restart modal
     if (gameState.lives <= 0) {
+        const level = gameState.level;
         // gameState.totalScore already includes gameState.score — see the
         // matching comment in handleLevelWin above.
         const finalScore = gameState.totalScore;
@@ -141,13 +142,17 @@ export function handleLevelLose(restartContainer, restartBtn, nextLevelBtn) {
         if (gameOverFinalScore) {
             gameOverFinalScore.textContent = `Total Score: ${formatScore(finalScore)}`;
         }
+        const gameOverLevel = document.getElementById('gameOverLevel');
+        if (gameOverLevel) {
+            gameOverLevel.textContent = `You reached level ${level} of ${LEVELS.length}`;
+        }
         toggleNewBest('gameOverNewBest', isNewBest);
         if (gameOverModal) {
             gameOverModal.classList.remove('hidden');
         }
         announce(isNewBest
-            ? `Game over. New best score: ${formatScore(finalScore)}!`
-            : `Game over. You've run out of lives. Total score: ${formatScore(finalScore)}.`);
+            ? `Game over on level ${level}. New best score: ${formatScore(finalScore)}!`
+            : `Game over on level ${level}. You've run out of lives. Total score: ${formatScore(finalScore)}.`);
         return;
     }
 
