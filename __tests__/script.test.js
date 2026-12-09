@@ -7,6 +7,12 @@
 
 import fs from 'fs';
 import path from 'path';
+import { canSave } from '../src/storage.js';
+
+jest.mock('../src/storage.js', () => ({
+  ...jest.requireActual('../src/storage.js'),
+  canSave: jest.fn(() => true),
+}));
 
 jest.mock('../src/gameController.js', () => ({
   showMenu: jest.fn(),
@@ -69,6 +75,7 @@ describe('script.js entry point', () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
+    canSave.mockReturnValue(true);
   });
 
   test('init shows the menu and applies the stored timer mode', () => {
@@ -200,6 +207,46 @@ describe('script.js entry point', () => {
     byId('confirmHomeBtn').click();
     expect(gc.goHome).toHaveBeenCalledTimes(1);
     expect(isHidden('confirmHomeModal')).toBe(true);
+    byId('game-board-container').classList.add('hidden');
+  });
+
+  test('Home dialog does not promise a save when storage is blocked', () => {
+    canSave.mockReturnValue(false);
+    byId('game-board-container').classList.remove('hidden');
+    byId('homeBtn').click();
+    expect(byId('confirmHomeText').textContent).not.toContain('saved, so');
+    expect(byId('confirmHomeBtn').textContent).toBe('Go home');
+
+    byId('cancelHomeBtn').click();
+    byId('game-board-container').classList.add('hidden');
+  });
+
+  test('Home dialog promises progress is saved when storage works', () => {
+    canSave.mockReturnValue(true);
+    byId('game-board-container').classList.remove('hidden');
+    byId('homeBtn').click();
+    expect(byId('confirmHomeText').textContent).toContain('saved, so');
+    expect(byId('confirmHomeBtn').textContent).toBe('Save and go home');
+
+    byId('cancelHomeBtn').click();
+    byId('game-board-container').classList.add('hidden');
+  });
+
+  test('Home dialog text resets after reopening when storage works again', () => {
+    byId('game-board-container').classList.remove('hidden');
+
+    canSave.mockReturnValue(false);
+    byId('homeBtn').click();
+    expect(byId('confirmHomeText').textContent).not.toContain('saved, so');
+    expect(byId('confirmHomeBtn').textContent).toBe('Go home');
+    byId('cancelHomeBtn').click();
+
+    canSave.mockReturnValue(true);
+    byId('homeBtn').click();
+    expect(byId('confirmHomeText').textContent).toContain('saved, so');
+    expect(byId('confirmHomeBtn').textContent).toBe('Save and go home');
+
+    byId('cancelHomeBtn').click();
     byId('game-board-container').classList.add('hidden');
   });
 
