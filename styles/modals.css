@@ -119,6 +119,13 @@
   margin: 20px 0 0;
 }
 
+.result-score {
+  margin: 15px 0;
+  font-size: 1.3em;
+  font-weight: 600;
+  color: #6c5ce7;
+}
+
 #confirmRestartGameDialog {
   position: fixed;
   inset: 0;
